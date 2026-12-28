@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+windows/bin/
+windows/obj/
+windows/*.user
+windows/.vs/

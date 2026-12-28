@@ -1,0 +1,201 @@
+<Window x:Class="QcyT13Anc2Control.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QCY T13 ANC2 Control"
+        Width="540"
+        Height="740"
+        MinWidth="480"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="18">
+
+            <!-- Header -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock x:Name="DeviceTitleText" Text="QCY T13 ANC2" FontSize="20" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <Ellipse x:Name="StatusDot" Width="9" Height="9" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock x:Name="StatusText" Text="Pronto para conectar" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="RefreshBtn" Content="↻" ToolTip="Atualizar status" Style="{StaticResource PillButtonStyle}" Padding="10,7" Margin="0,0,8,0" Click="RefreshBtn_Click" IsEnabled="False"/>
+                        <Button x:Name="ConnectBtn" Content="Conectar" Style="{StaticResource PrimaryButtonStyle}" Padding="14,7" Click="ConnectBtn_Click"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="BLE MAC:" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBox x:Name="MacTextBox"
+                                 Grid.Column="1"
+                                 Text=""
+                                 ToolTip="Opcional: deixe vazio para detecção automática via BLE"
+                                 Background="#12151C"
+                                 Foreground="{StaticResource TextPrimaryBrush}"
+                                 BorderBrush="#2E3648"
+                                 Padding="8,5"
+                                 FontFamily="Consolas"
+                                 FontSize="12.5"/>
+                        <TextBlock Grid.Column="2" Text="Vazio = auto-detectar" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Battery -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Bateria" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="LastUpdateText" Text="" HorizontalAlignment="Right" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left -->
+                        <Border Grid.Column="0" Background="#141820" CornerRadius="10" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Esquerdo (L)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5"/>
+                                <TextBlock x:Name="LeftBatText" Text="--" FontSize="22" FontWeight="Bold" Margin="0,4,0,6"/>
+                                <ProgressBar x:Name="LeftBatBar" Minimum="0" Maximum="100" Value="0" Height="6" Background="#252C3B" Foreground="{StaticResource SuccessBrush}" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Right -->
+                        <Border Grid.Column="2" Background="#141820" CornerRadius="10" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Direito (R)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5"/>
+                                <TextBlock x:Name="RightBatText" Text="--" FontSize="22" FontWeight="Bold" Margin="0,4,0,6"/>
+                                <ProgressBar x:Name="RightBatBar" Minimum="0" Maximum="100" Value="0" Height="6" Background="#252C3B" Foreground="{StaticResource SuccessBrush}" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Case -->
+                        <Border Grid.Column="4" Background="#141820" CornerRadius="10" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Estojo" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5"/>
+                                <TextBlock x:Name="CaseBatText" Text="--" FontSize="22" FontWeight="Bold" Margin="0,4,0,6"/>
+                                <ProgressBar x:Name="CaseBatBar" Minimum="0" Maximum="100" Value="0" Height="6" Background="#252C3B" Foreground="{StaticResource AccentBrush}" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ANC Control -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Controle de Ruído (ANC)" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="AncStateBadge" Text="--" HorizontalAlignment="Right" Foreground="{StaticResource AccentBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AncOnBtn" Grid.Column="0" Content="ANC ON" Style="{StaticResource PillButtonStyle}" Click="AncOnBtn_Click" IsEnabled="False"/>
+                        <Button x:Name="AncTransparentBtn" Grid.Column="2" Content="Transparente" Style="{StaticResource PillButtonStyle}" Click="AncTransparentBtn_Click" IsEnabled="False"/>
+                        <Button x:Name="AncOffBtn" Grid.Column="4" Content="ANC OFF" Style="{StaticResource PillButtonStyle}" Click="AncOffBtn_Click" IsEnabled="False"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Game & Sleep Modes -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Modos Extras" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="GameModeBtn" Grid.Column="0" Style="{StaticResource PillButtonStyle}" Click="GameModeBtn_Click" IsEnabled="False">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="Modo Jogo" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="GameModeSubText" Text="Desligado" FontSize="11" Opacity="0.8" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="SleepModeBtn" Grid.Column="2" Style="{StaticResource PillButtonStyle}" Click="SleepModeBtn_Click" IsEnabled="False">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="Modo Sono" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SleepModeSubText" Text="Desligado" FontSize="11" Opacity="0.8" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Equalizer -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Equalizador (DSP do Fone)" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="EqStateBadge" Text="--" HorizontalAlignment="Right" Foreground="{StaticResource AccentBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <WrapPanel x:Name="PresetPanel" Margin="0,0,0,12"/>
+
+                    <Expander Header="Equalizador Personalizado (9 bandas)" Foreground="{StaticResource TextPrimaryBrush}" IsExpanded="False">
+                        <StackPanel Margin="0,10,0,0">
+                            <Grid x:Name="SlidersGrid" Height="165"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button x:Name="ResetSlidersBtn" Content="Zerar" Style="{StaticResource PillButtonStyle}" Padding="12,6" Margin="0,0,8,0" Click="ResetSlidersBtn_Click"/>
+                                <Button x:Name="ApplyCustomEqBtn" Content="Aplicar EQ Personalizado" Style="{StaticResource PrimaryButtonStyle}" Padding="14,6" Click="ApplyCustomEqBtn_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <!-- Debug Protocol Log -->
+            <Border Style="{StaticResource CardStyle}">
+                <Expander Header="Log de Protocolo BLE (Debug)" Foreground="{StaticResource TextSecondaryBrush}" IsExpanded="False">
+                    <TextBox x:Name="LogBox"
+                             Margin="0,8,0,0"
+                             Height="140"
+                             IsReadOnly="True"
+                             TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             Background="#0C0E13"
+                             Foreground="#A7F3D0"
+                             BorderBrush="#252C3B"
+                             FontFamily="Consolas"
+                             FontSize="11"/>
+                </Expander>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
